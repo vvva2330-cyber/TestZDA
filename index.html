@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Операция «Железный резерв» — клинический квест по железодефицитной анемии</title>
+<meta name="description" content="Интерактивная финальная практика по КР «Железодефицитная анемия» (2024, ID 669): 6 клинических станций, 28 минут по пару, до 100 баллов с бонусами.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Операция «Железный резерв» — клинический квест по ЖДА">
+<meta property="og:description" content="6 станций за 30 минут: пороги Hb у детей, ферритин и ОЖСС, ЖДА против АХЗ, каскад дефицита железа, дозы ферротерапии, тяжёлая анемия и латентный дефицит.">
+<meta name="theme-color" content="#1B7A6B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B7A6B'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23FFFFFF'%3EFe%3C/text%3E%3Ccircle cx='51' cy='14' r='5' fill='%23C05A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#1B7A6B; --teal-dark:#12594E; --teal-soft:#E4F2EF;
+  --terra:#C05A2E; --terra-soft:#F9EAE3;
+  --ink:#1E2A28; --ink-2:#54605E; --line:#E3E9E7;
+  --bg:#FFFFFF; --card:#FFFFFF; --ok:#1E7B44; --bad:#B3372B;
+  --radius:14px; --shadow:0 2px 10px rgba(30,42,40,.08),0 12px 32px rgba(30,42,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 "Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Montserrat","Manrope",ui-sans-serif,system-ui,sans-serif;line-height:1.2;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{font-family:"Montserrat","Manrope",ui-sans-serif,system-ui,sans-serif;font-weight:800;font-size:15px;color:var(--teal-dark);letter-spacing:.02em;white-space:nowrap}
+.brand span{color:var(--terra)}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:var(--teal-soft);color:var(--teal-dark);padding:6px 14px;border-radius:999px;min-width:86px;text-align:center}
+.timer.warn{background:var(--terra-soft);color:var(--terra)}
+.score-pill{font-weight:700;font-size:14px;color:var(--ink-2)}
+.score-pill b{color:var(--ink)}
+.progress{flex-basis:100%;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--terra));border-radius:999px;transition:width .4s ease}
+.reminder{display:none;margin:10px auto 0;max-width:880px;background:var(--terra-soft);border:1px solid #EFC9B6;color:var(--terra);border-radius:var(--radius);padding:10px 16px;font-weight:600}
+.reminder.show{display:block}
+
+/* ===== Layout / cards ===== */
+main{padding:26px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+@media(max-width:560px){.card{padding:18px}}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+h1{font-size:clamp(26px,5vw,38px);margin-bottom:12px}
+h2{font-size:clamp(21px,4vw,27px);margin-bottom:10px}
+.lead{color:var(--ink-2);font-size:16.5px;max-width:68ch}
+.case-box{margin:14px 0;background:#F6FAF9;border:1px solid #D4E6E2;border-left:4px solid var(--teal);border-radius:10px;padding:13px 16px;font-size:15px;color:var(--ink)}
+.case-box b{color:var(--teal-dark)}
+.station-meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.tag{font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal-dark);border-radius:999px;padding:4px 12px}
+.tag.terra{background:var(--terra-soft);color:var(--terra)}
+.rule-list{margin:14px 0 0;padding-left:0;list-style:none}
+.rule-list li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.rule-list li:last-child{border-bottom:0}
+.rule-list li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.rule-list li b{color:var(--teal-dark)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:12px;border:0;font-weight:800;font-size:16px;background:var(--teal);color:#fff;transition:transform .12s ease,background .12s ease}
+.btn:hover{background:var(--teal-dark)}
+.btn:active{transform:scale(.98)}
+.btn.terra{background:var(--terra)}
+.btn.terra:hover{background:#A84B24}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:2px solid var(--teal)}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{min-height:40px;padding:8px 16px;font-size:14px;border-radius:10px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hint-btn{background:none;border:none;color:var(--terra);font-weight:700;font-size:14px;text-decoration:underline dotted;padding:8px 4px;min-height:44px}
+.hint-box{display:none;margin-top:12px;background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:8px;padding:12px 16px;font-size:15px}
+.hint-box.show{display:block}
+
+/* ===== Inputs ===== */
+.field{margin:14px 0}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type=text],.field textarea,.field select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);outline:none}
+.field .note{font-size:13px;color:var(--ink-2);margin-top:4px}
+.field .err{color:var(--bad);font-weight:600}
+
+/* ===== Quiz / options ===== */
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:15.5px;min-height:52px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--teal)}
+.opt .k{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.opt.correct{border-color:var(--ok);background:#EAF6EE}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEEEC}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:.9}
+.feedback{display:none;margin-top:14px;border-radius:12px;padding:14px 18px;font-size:15px}
+.feedback.show{display:block}
+.feedback.ok{background:#EAF6EE;border:1px solid #BFE3CB;color:#14532D}
+.feedback.bad{background:#FBEEEC;border:1px solid #F0CFC9;color:#7A271A}
+.feedback.info{background:var(--teal-soft);border:1px solid #BFDED7;color:var(--teal-dark)}
+
+/* ===== Builder (S2) ===== */
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;min-height:44px;text-align:left;transition:border-color .12s}
+.chip:hover{border-color:var(--teal)}
+.chip.used{opacity:.35;pointer-events:none}
+.assemble{min-height:120px;border:2px dashed var(--teal);border-radius:12px;padding:12px;background:var(--teal-soft)}
+.assemble .chip{display:block;width:100%;margin:6px 0;background:#fff}
+.assemble .empty{color:var(--ink-2);font-size:14px;padding:6px}
+.seq-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:12px;margin-right:8px}
+
+/* ===== Slots (S3) ===== */
+.frag{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;min-height:52px}
+.frag:hover{border-color:var(--teal)}
+.frag .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.frag.used{opacity:.35;pointer-events:none}
+.slots{margin:14px 0}
+.slot{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;min-height:56px;cursor:pointer}
+.slot .lbl{flex:0 0 124px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.slot.filled{border-style:solid;border-color:var(--teal);background:var(--teal-soft)}
+.scheme{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;font-size:13px;font-weight:700}
+.scheme span{background:var(--terra-soft);color:var(--terra);border-radius:8px;padding:5px 10px}
+.scheme i{color:var(--ink-2);font-style:normal;align-self:center}
+
+/* ===== Cards grid (S4) ===== */
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0}
+.pick{border:2px solid var(--line);border-radius:12px;background:#fff;padding:14px;text-align:left;font-size:14.5px;min-height:84px;transition:border-color .12s,background .12s}
+.pick:hover{border-color:var(--teal)}
+.pick.sel{border-color:var(--teal);background:var(--teal-soft)}
+.pick.sel::after{content:"✓";float:right;font-weight:900;color:var(--teal)}
+.subhead{font-weight:800;margin:20px 0 6px;color:var(--teal-dark)}
+.sim{margin-top:14px;background:var(--teal-soft);border-radius:12px;padding:16px;display:none}
+.sim.show{display:block}
+
+/* ===== Chat (S5) ===== */
+.chat{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
+.chat-head{background:var(--teal);color:#fff;font-weight:700;padding:10px 16px;font-size:14px}
+.chat-body{padding:16px;max-height:360px;overflow-y:auto;background:#FAFCFB}
+.msg{max-width:86%;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:15px}
+.msg.stu{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{background:var(--teal);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.sys{background:var(--terra-soft);color:var(--terra);font-size:14px;font-weight:600;max-width:100%;text-align:center}
+.msg .who-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
+
+/* ===== Final ===== */
+.total-big{font-family:"Montserrat","Manrope",sans-serif;font-size:clamp(40px,9vw,60px);font-weight:800;color:var(--teal-dark);line-height:1}
+.verdict{font-size:19px;font-weight:800;margin:10px 0}
+.badge{display:inline-block;background:linear-gradient(120deg,var(--teal),var(--terra));color:#fff;font-weight:800;border-radius:999px;padding:8px 20px;font-size:15px;margin:6px 0}
+table.res{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+table.res th,table.res td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.res th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+table.res td:last-child,table.res th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.advice{background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:15px}
+.brief-box{background:var(--teal-soft);border-radius:12px;padding:16px;margin:14px 0}
+.brief-box p{margin:6px 0;font-size:15px}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;background:rgba(20,30,28,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow)}
+.lb-row{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line);font-size:15px}
+.lb-row.you{background:var(--teal-soft);border-radius:8px;padding:9px 10px;font-weight:800}
+footer{padding:24px 0;color:var(--ink-2);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;display:none;z-index:200}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">ОПЕРАЦИЯ <span>«ЖЕЛЕЗНЫЙ РЕЗЕРВ»</span></div>
+    <div class="score-pill" id="scorePill" hidden>Баллы: <b id="scoreNow">0</b></div>
+    <div class="timer" id="timer" hidden>30:00</div>
+  </div>
+  <div class="wrap"><div class="progress" id="progressBar" hidden><i id="progressFill"></i></div></div>
+</header>
+<div class="reminder" id="reminder">⏳ Осталось 5 минут. Если застряли на станции — берите подсказку (−2) и двигайтесь дальше.</div>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer>Кафедра факультетской педиатрии и неонатологии · БашГМУ · КР «Железодефицитная анемия» (2024, ID 669)</footer>
+
+<script>
+'use strict';
+/* ================= Данные (КР ЖДА 2024, ID 669) ================= */
+const SAVE_KEY='op_zda_iron_2024_v1';
+const TOTAL_TIME=30*60;
+
+const STATIONS={
+ 1:{name:'Гемограмма',icon:'🩸',skill:'Пороги Hb, критерии и объём обследования',minutes:5,max:12,
+    hint:'Анемия у детей: Hb < 145 г/л (0–14 дней), < 120 (15–28 дней), < 110 (1 мес–5 лет), < 115 (6–11 лет), < 120 (12–14 лет). Диагноз ЖДА решают лабораторные критерии: ферритин снижен, ОЖСС и трансферрин повышены. У детей с ЖДА обязательно исключают целиакию (антитела к тканевой трансглутаминазе), а стандартный инструментальный комплекс — УЗИ органов брюшной полости, забрюшинного пространства и малого таза, УЗИ щитовидной железы, ЭКГ, рентгенография или КТ грудной клетки.'},
+ 2:{name:'Диагноз и дифдиагностика',icon:'🔬',skill:'МКБ-10, степень тяжести, ЖДА и АХЗ',minutes:5,max:15,
+    hint:'Hb 84 г/л — средняя степень тяжести (70–90 г/л). ЖДА: MCV, MCH и MCHC снижены, гипохромия и микроцитоз, ферритин снижен, ОЖСС и трансферрин повышены, НТЖ снижено. АХЗ: ферритин в норме или повышен, ОЖСС в норме или снижена, СРБ повышен, Delta-He отрицательный. У детей с ЖДА обязательно исключают целиакию (антитела к тканевой трансглутаминазе).'},
+ 3:{name:'Каскад железа',icon:'🔗',skill:'От истощения депо до манифестации',minutes:4,max:15,
+    hint:'Цепочка: причина (алиментарный дефицит, бурный рост, кровопотеря) → истощение запасов в депо (ферритин снижается) → латентный дефицит железа при нормальном Hb → нарушение синтеза гемоглобина (MCV, MCH, MCHC снижены, гипохромия, микроцитоз) → ЖДА с гипоксическим и сидеропеническим синдромами.'},
+ 4:{name:'Ферротерапия',icon:'💊',skill:'Форма, доза, длительность, эскалация',minutes:5,max:15,
+    hint:'Детям до 3 лет — 3 мг/кг в сутки перорального железа, старше 3 лет — 45–60 мг/сут, подросткам — до 120 мг/сут; длительность 1–3 месяца, восполнение депо занимает 3–6 месяцев. Внутримышечное введение не применяют. Парентерально — при Hb менее 70 г/л, продолжающейся кровопотере, мальабсорбции, непереносимости или неэффективности пероральных форм.'},
+ 5:{name:'Дежурство: четыре вызова',icon:'🚑',skill:'Тяжёлая ЖДА, ЛДЖ, поиск причины, депо',minutes:5,max:18,
+    hint:'Hb менее 70 г/л — тяжёлая ЖДА: госпитализация, внутривенное железо (III), трансфузия по индивидуальным показаниям. Нормальный Hb при ферритине 12 нг/мл — латентный дефицит (E61.1). У юноши 16 лет ЖДА со снижением массы тела и дискомфортом в животе требует исключения целиакии и воспалительных заболеваний кишечника (болезнь Крона, язвенный колит). Нормальный Hb при ферритине 22 нг/мл — депо не восполнено, отменять железо нельзя.'},
+ 6:{name:'Защита плана ведения',icon:'📋',skill:'Лист назначений и памятка семье',minutes:4,max:15,
+    hint:'Подбирайте и терапию (п. 3), и контроль (п. 4) строго под выбранный кейс: латентный дефицит → пероральное железо до ферритина более 30 нг/мл; ЖДА средней степени → 3 мг/кг в сутки и контроль Hb к 4-й неделе; тяжёлая анемия (Hb менее 70 г/л) → госпитализация и внутривенное железо. Памятка — не длиннее 25 слов с глаголом действия.'}
+};
+
+const S1_QUESTIONS=[
+ {q:'Трём детям — 3 лет, 7 лет и 13 лет — выполнен общий анализ крови. При какой концентрации гемоглобина в этих возрастных группах диагностируется анемия по КР «Железодефицитная анемия» (2024)?',
+  opts:[
+    'Менее 120 г/л во всех трёх возрастах — единый педиатрический порог',
+    'Менее 110 г/л в возрасте 1 мес–5 лет, менее 115 г/л в 6–11 лет и менее 120 г/л в 12–14 лет',
+    'Менее 100 г/л до 5 лет и менее 130 г/л после 12 лет'
+  ],
+  correct:1,
+  fb:'По КР ЖДА 2024 (табл. 5) пороги различаются по возрасту: 0–14 дней — 145 г/л, 15–28 дней — 120 г/л, 1 месяц–5 лет — 110 г/л, 6–11 лет — 115 г/л, 12–14 лет — 120 г/л.'},
+ {q:'Ребёнок 8 лет: бледность, ломкость ногтей, заеды в углах рта, извращение вкуса (ест мел). Что по КР 2024 является основой диагноза ЖДА?',
+  opts:[
+    'Характерная клиническая картина — сочетания гипоксического и сидеропенического синдромов достаточно для диагноза',
+    'Лабораторные доказательства абсолютного дефицита железа: снижение ферритина, повышение ОЖСС и трансферрина',
+    'Изолированное снижение гемоглобина ниже возрастной нормы'
+  ],
+  correct:1,
+  fb:'КР 2024 прямо указывает: симптомы анемии и сидеропении обладают низкой диагностической ценностью и не позволяют уверенно диагностировать ЖДА. Решающее значение имеют лабораторные исследования — низкий ферритин, повышенные ОЖСС и трансферрин, снижение НТЖ.'},
+ {q:'Что такое латентный дефицит железа и какой код МКБ-10 ему соответствует?',
+  opts:[
+    'Анемия лёгкой степени (D50.0) с гемоглобином 90–110 г/л',
+    'Истощение запасов железа при нормальной концентрации гемоглобина: ферритин и сывороточное железо снижены, Hb в норме — код E61.1',
+    'Состояние после острой кровопотери — код D62'
+  ],
+  correct:1,
+  fb:'Латентный дефицит железа (E61.1) — истощение запасов железа при нормальном уровне гемоглобина. Лабораторно это низкие сывороточное железо и ферритин на фоне нормального Hb. Состояние предшествует ЖДА и требует ферротерапии, иначе анемия разовьётся в течение месяцев.'},
+ {q:'Какие показатели гематологического анализатора указывают на дефицит железа и при этом не зависят от воспаления, уремии и беременности?',
+  opts:[
+    'Скорость оседания эритроцитов и количество лейкоцитов',
+    'Ret-He менее 30,6 пг и доля гипохромных эритроцитов HYPO-He более 5%',
+    'Только уровень сывороточного железа'
+  ],
+  correct:1,
+  fb:'Снижение Ret-He менее 30,6 пг и увеличение HYPO-He более 5% свидетельствуют о дефиците железа и не зависят от воспаления, уремии и беременности — важное преимущество перед биохимическими маркерами. Рост Ret-He на 2–3-й день ферротерапии является самым ранним маркером её эффективности и опережает ретикулоцитарный криз.'},
+ {q:'Какая гематологическая картина типична для железодефицитной анемии?',
+  opts:[
+    'Макроцитоз, гиперхромные эритроциты, лейкопения и тромбоцитопения',
+    'Снижение Hb, гематокрита, MCV, MCH и MCHC, гипохромия и анизоцитоз со склонностью к микроцитозу; количество эритроцитов обычно в пределах нормы',
+    'Выраженный ретикулоцитоз при нормохромных эритроцитах'
+  ],
+  correct:1,
+  fb:'При ЖДА снижаются Hb, гематокрит, MCV, MCH и MCHC; морфологически характерны гипохромия и анизоцитоз с микроцитозом, а число эритроцитов обычно остаётся в норме. Ретикулоцитоз для ЖДА не характерен, но возможен при кровотечении. Макроцитоз с панцитопенией — признак B12-дефицитной анемии.'},
+ {q:'Девочка 13 лет. Впервые выявлена ЖДА: Hb 92 г/л, MCV 69 фл, ферритин 5 нг/мл. Жалоб со стороны желудочно-кишечного тракта нет, питание полноценное, менструаций ещё не было. Какое обследование обязательно по КР 2024?',
+  opts:[
+    'Достаточно повторить общий анализ крови через 3 месяца на фоне ферротерапии',
+    'Определить антитела к тканевой трансглутаминазе — исключение целиакии, — а также выполнить стандартный комплекс: УЗИ органов брюшной полости, забрюшинного пространства и малого таза, УЗИ щитовидной железы, ЭКГ, рентгенографию или КТ органов грудной клетки',
+    'Обязательны ЭГДС, колоноскопия и интестиноскопия в указанном порядке — так же, как у взрослых с впервые выявленной ЖДА'
+  ],
+  correct:1,
+  fb:'У детей с ЖДА для исключения целиакии определяют антитела к тканевой трансглутаминазе: глютеновая энтеропатия нарушает всасывание железа и даёт скрытые кровотечения. Стандартный инструментальный комплекс у ребёнка — рентгенография или КТ грудной клетки, УЗИ органов брюшной полости, забрюшинного пространства и малого таза, УЗИ щитовидной железы, ЭКГ. Порядок ЭГДС, колоноскопии и интестиноскопии — обязательный минимум у взрослых (мужчины, женщины в постменопаузе); у детей эндоскопию выполняют по показаниям: тревожные симптомы, кровотечение, резистентность к ферротерапии.'}
+];
+
+const S2_BANK=[
+ {id:'b1',t:'Железодефицитная анемия (МКБ-10: D50), алиментарная, средней степени тяжести (Hb 84 г/л)',good:1},
+ {id:'b2',t:'микроцитарная гипохромная анемия: MCV 68 фл, MCH 19 пг, MCHC 29 г/дл; гипохромия и анизоцитоз',good:1},
+ {id:'b3',t:'абсолютный дефицит железа подтверждён: ферритин 8 нг/мл, ОЖСС 86 мкмоль/л, НТЖ 6%, трансферрин повышен',good:1},
+ {id:'b4',t:'исключить целиакию — исследовать антитела к тканевой трансглутаминазе',good:1},
+ {id:'x1',t:'B12-дефицитная анемия (D51) — макроцитоз и гиперсегментация нейтрофилов',good:0},
+ {id:'x2',t:'β-талассемия с перегрузкой железом: ферритин и НТЖ повышены, ОЖСС и трансферрин снижены',good:0},
+ {id:'x3',t:'обязательна пункция костного мозга для подтверждения ЖДА у всех детей',good:0},
+ {id:'x4',t:'диагноз верифицирован по клиническим симптомам — лабораторное обследование не требуется',good:0},
+ {id:'x5',t:'в первую очередь перелить эритроцитсодержащие компоненты крови',good:0},
+ {id:'x6',t:'начать с внутривенного введения железа: пероральные формы у детей неэффективны',good:0}
+];
+const S2_ORDER=['b1','b2','b3','b4'];
+const S2_DIFF=[
+ {id:'ahz',t:'Анемия хронических заболеваний: ферритин в норме или повышен как острофазовый белок, ОЖСС и трансферрин в норме либо снижены, НТЖ снижено, СРБ повышен, Delta-He отрицательный — рутинное пероральное железо не показано, тактика определяется лечением основного воспаления',ok:1},
+ {id:'iron',t:'Типичная ЖДА: ферритин 96 нг/мл не противоречит дефициту железа, поэтому сразу назначаем пероральное железо в полной дозе',ok:0},
+ {id:'thal',t:'β-талассемия с перегрузкой железом: повышенный ферритин требует немедленного назначения хелаторов железа',ok:0}
+];
+
+const S3_FRAGS=[
+ {id:'f1',t:'Причина: алиментарный дефицит железа, повышенная потребность при бурном росте или хроническая кровопотеря, в том числе микрокровотечения при раннем введении цельного коровьего молока.'},
+ {id:'f2',t:'Истощение тканевых запасов железа в депо: сывороточный ферритин снижается, хотя гемоглобин ещё остаётся в пределах возрастной нормы.'},
+ {id:'f3',t:'Латентный дефицит железа: сывороточное железо и ферритин снижены, гемоглобин в норме, появляются первые сидеропенические жалобы.'},
+ {id:'f4',t:'Нарушение синтеза гемоглобина: снижаются MCV, MCH и MCHC, формируются гипохромия эритроцитов и анизоцитоз со склонностью к микроцитозу.'},
+ {id:'f5',t:'Манифестация ЖДА: гипоксический синдром (бледность, тахикардия, слабость, головокружение) и сидеропенический синдром (извращение вкуса, заеды, изменения ногтей и волос).'}
+];
+const S3_ORDER=['f1','f2','f3','f4','f5'];
+const S3_LABELS=['Причина','Депо','Латентный','Синтез Hb','Манифестация'];
+
+const S4_STEPS=[
+ {id:'w1',t:'Пероральный препарат железа (III) в каплях или сиропе: 3 мг/кг в сутки — ребёнку 2 лет 12 кг это около 36 мг элементарного железа в сутки',ok:1},
+ {id:'w2',t:'Длительность 1–3 месяца (при необходимости до 3–6 месяцев) — до восполнения депо, а не до первой нормальной цифры гемоглобина',ok:1},
+ {id:'w3',t:'Отменить цельное коровье и козье молоко, расширить рацион красным мясом и продуктами с витамином C; контроль гемограммы и показателей обмена железа ежемесячно',ok:1},
+ {id:'l1',t:'Сразу назначить внутривенный препарат железа — у всех детей он эффективнее перорального',ok:0},
+ {id:'l2',t:'Перелить эритроцитсодержащие компоненты крови при гемоглобине 86 г/л',ok:0},
+ {id:'l3',t:'Вводить препарат железа внутримышечно — так депо восполняется быстрее',ok:0},
+ {id:'l4',t:'Начать с комбинированного препарата железо + фолиевая кислота + витамин B12',ok:0},
+ {id:'l5',t:'Назначить строгую безмолочную диету всей семье на 6 месяцев',ok:0}
+];
+const S4_CONTROLS=[
+ {id:'c1',t:'Если к 4-й неделе Hb не вырос на 10 г/л, а гематокрит на 3% — проверить приверженность и адекватность дозы, исключить продолжающуюся кровопотерю, мальабсорбцию и целиакию; при неэффективности, непереносимости или Hb менее 70 г/л перейти на внутривенное железо (III), внутримышечное не применяется',ok:1},
+ {id:'c2',t:'Сразу удвоить дозу до 6 мг/кг в сутки — отсутствие эффекта всегда означает недостаточную дозу',ok:0}
+];
+
+const S5_ROUNDS=[
+ {who:'Приёмное отделение · Мальчик 1 года 2 месяцев',
+  stu:'Кожные покровы резко бледные с восковым оттенком, Hb 64 г/л, тахикардия, систолический шум, вялость. С 5 месяцев получает цельное коровье молоко, прикорм введён поздно. Мать просит «сироп железа на дом, чтобы не лежать в больнице». Ваше решение?',
+  opts:[
+   {t:'Отпустить домой и назначить сироп железа 2,5 мг/кг в сутки с контролем анализа через 3 месяца.',score:0,fail:1,
+    failMsg:'Опасный тупик! Гемоглобин ниже 70 г/л — тяжёлая анемия: ребёнок требует госпитализации, уточнения причины и решения вопроса о парентеральном железе и трансфузии. Отсрочка при декомпенсации угрожает жизни.'},
+   {t:'Госпитализировать, оценить признаки декомпенсации и показания к трансфузии; назначить внутривенный препарат трёхвалентного железа (Hb менее 70 г/л), отменить цельное молоко, обследовать причину кровопотери, контролировать Hb.',score:5},
+   {t:'Начать пероральное железо и добавить фолиевую кислоту, наблюдать амбулаторно с повторным анализом через месяц.',score:2}
+  ]},
+ {who:'Поликлиника · Девочка 12 лет',
+  stu:'Утомляемость, ломкость ногтей, обильные менструации. Hb 122 г/л (в пределах возрастной нормы), MCV 76 фл, ферритин 12 нг/мл, сывороточное железо 8,9 мкмоль/л. Мама спрашивает, «зачем лечить, если гемоглобин хороший». Что ответите?',
+  opts:[
+   {t:'Латентный дефицит железа (E61.1): Hb в норме, но депо истощены. Назначить пероральное железо 2,5 мг/кг (или 30–60 мг) в сутки до ферритина более 30 нг/мл и направить к гинекологу по поводу меноррагий; трансфузия не показана.',score:4},
+   {t:'Ничего не назначать: при нормальном гемоглобине запасы железа в порядке, лечение не требуется.',score:0,fail:1,
+    failMsg:'Клинический тупик! Это и есть латентный дефицит: гемоглобин ещё в норме, но ферритин 12 нг/мл означает истощение депо. Без ферротерапии ЖДА разовьётся в течение нескольких месяцев.'},
+   {t:'Назначить витамин B12 и фолиевую кислоту — при утомляемости у подростка этого достаточно.',score:2}
+  ]},
+ {who:'Педиатрический приём · Юноша 16 лет',
+  stu:'Впервые выявлена ЖДА: Hb 98 г/л, MCV 72 фл, ферритин 8 нг/мл. Активных жалоб на боли в животе не предъявляет, но за последние полгода похудел на 4 кг, периодически отмечает дискомфорт в животе и неустойчивый стул. Питание полноценное, явных кровотечений не было. Родители просят «просто выписать железо и не обследовать ребёнка». Ваша тактика?',
+  opts:[
+   {t:'Начать пероральное железо и вернуться к вопросу обследования через 6 месяцев: активных жалоб нет, а ЖДА у подростка чаще всего алиментарная.',score:0,fail:1,
+    failMsg:'Опасный тупик! Снижение массы тела, дискомфорт в животе и ЖДА у подростка требуют исключения воспалительных заболеваний кишечника (болезнь Крона, язвенный колит) и целиакии — обе патологии дают нарушение всасывания и скрытую кровопотерю. Отсрочка обследования уводит от диагноза.'},
+   {t:'Начать пероральное железо и одновременно выяснить причину: антитела к тканевой трансглутаминазе (исключение целиакии), общий анализ крови с СРБ, УЗИ органов брюшной полости; при болях в животе, снижении массы тела и резистентности к ферротерапии — консультация гастроэнтеролога и эндоскопическое обследование для исключения болезни Крона и язвенного колита.',score:4},
+   {t:'Начать пероральное железо и ограничиться контролем гемоглобина через месяц; дополнительные исследования — только если гемоглобин не вырастет.',score:2}
+  ]},
+ {who:'Контрольный приём · Ребёнок 4 лет',
+  stu:'Через 6 недель перорального железа: Hb 112 г/л — нормализовался, ферритин 22 нг/мл. Приверженность полная, побочных эффектов нет. Мама просит отменить препарат. Что порекомендуете?',
+  opts:[
+   {t:'Отменить железо: гемоглобин нормализовался, курс лечения завершён.',score:0,fail:1,
+    failMsg:'Клинический тупик! Гемоглобин нормализуется раньше, чем восполняются запасы: при ферритине 22 нг/мл отмена даёт рецидив анемии в течение нескольких месяцев.'},
+   {t:'Продолжить приём ещё 3–6 месяцев до восполнения депо (ферритин более 30, целевой уровень 40–60 нг/мл) в дозе для латентного дефицита — 2,5 мг/кг в сутки; Hb контролировать ежемесячно в течение года, прививки не отменять.',score:5},
+   {t:'Продолжить приём, но на полной лечебной дозе 3 мг/кг в сутки ещё три месяца.',score:2}
+  ]}
+];
+
+const S6_CASES=[
+ {id:'case_ldz',t:'Девочка 12 лет, латентный дефицит железа (Hb 122 г/л, ферритин 12 нг/мл), обильные менструации',needTx:'ldz_tx',needCtrl:'k_ldz'},
+ {id:'case_mod',t:'Мальчик 2 лет, ЖДА средней степени тяжести (Hb 84 г/л, ферритин 6 нг/мл), алиментарная, без кровотечения',needTx:'mod_tx',needCtrl:'k_mod'},
+ {id:'case_sev',t:'Подросток 16 лет, тяжёлая ЖДА (Hb 62 г/л) с продолжающейся кровопотерей, признаки декомпенсации',needTx:'sev_tx',needCtrl:'k_sev'}
+];
+const S6_TXS=[
+ {id:'ldz_tx',t:'Пероральный препарат железа (II или III) 30–60 мг в сутки (или 2,5 мг/кг) до нормализации ферритина более 30 нг/мл + консультация гинеколога по поводу меноррагий'},
+ {id:'mod_tx',t:'Пероральный препарат железа (III) 3 мг/кг в сутки (около 36 мг) 1–3 месяца до нормализации Hb, затем несколько недель в дозе для латентного дефицита; отмена цельного молока, красное мясо и витамин C в рационе'},
+ {id:'sev_tx',t:'Госпитализация: внутривенный препарат трёхвалентного железа при Hb менее 70 г/л и продолжающейся кровопотере; трансфузия эритроцитов по индивидуальным показаниям при декомпенсации — 1 доза с последующей переоценкой'},
+ {id:'wrong_tx',t:'Внутримышечное введение препаратов железа курсом + безмясная диета для всей семьи на год'}
+];
+const S6_CTRL=[
+ {id:'k_ldz',t:'Контроль ферритина и общего анализа крови через 3 месяца; при ферритине более 30 нг/мл — поддерживающие дозы в группе риска; прививки по национальному календарю не отменяются'},
+ {id:'k_mod',t:'Ежемесячный контроль гемограммы и показателей обмена железа; критерии эффективности — Hb плюс 10 г/л и гематокрит плюс 3% к 4-й неделе, ретикулоциты на 7–10-й день; диспансерное наблюдение 1 год'},
+ {id:'k_sev',t:'Контроль Hb и ферритина на фоне внутривенного железа; прекратить парентеральную терапию после восполнения депо для профилактики перегрузки железом; наблюдение гематолога'},
+ {id:'k_wrong',t:'Контроль только самочувствия без анализов и постоянный медицинский отвод от прививок на год'}
+];
+
+const VERB_SUFFIXES=['ть','тся','ться','ю','ешь','ет','ем','ете','ут','ют','ишь','ит','им','ите','ат','ят','гу','жу','чу','шь','ла','ло','ли','л','те'];
+const VERBS=['наносите','используйте','ведите','вызывайте','приходите','контролируйте','следите','давайте','принимайте','купайте','увлажняйте','избегайте','продолжайте','соблюдайте','обратитесь','покажите','сообщите','отмечайте','привейте','исключите','проверьте','смазывайте'];
+
+/* ================= Утилиты ================= */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmtTime(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function track(ev,data){if(Array.isArray(window.dataLayer))window.dataLayer.push(Object.assign({event:ev},data||{}))}
+function hasVerb(text){
+  const low=text.toLowerCase();
+  for(const v of VERBS)if(low.includes(v))return true;
+  const words=low.replace(/[^a-zа-яё\s-]/gi,' ').split(/\s+/).filter(Boolean);
+  return words.some(w=>VERB_SUFFIXES.some(sfx=>w.length>sfx.length+1&&w.endsWith(sfx)));
+}
+
+/* ================= Состояние и таймер ================= */
+let G=null;
+let tickH=null;
+
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(G))}catch(e){}}
+function loadSave(){try{const r=localStorage.getItem(SAVE_KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+
+function newGame(name){
+  G={name:name,screen:'start_done',stationIdx:0,scores:{},data:{},startTs:Date.now(),remaining:TOTAL_TIME,hintsUsed:{},bonus:0,penalty:0,done:false,reminded:false};
+  save();track('quest_start',{name:name,topic:'zda_2024'});startTick();renderStation(0);
+}
+function startTick(){
+  stopTick();
+  tickH=setInterval(()=>{
+    if(!G||G.done)return;
+    G.remaining--;
+    const t=$('#timer');
+    t.textContent=fmtTime(G.remaining);
+    t.classList.toggle('warn',G.remaining<=300);
+    if(G.remaining===300&&!G.reminded){G.reminded=true;$('#reminder').classList.add('show');save()}
+    if(G.remaining<=0){$('#reminder').classList.remove('show');finishGame(true)}
+  },1000);
+}
+function stopTick(){if(tickH){clearInterval(tickH);tickH=null}}
+
+function totalScore(){let s=G.bonus-G.penalty;for(const k in G.scores)s+=G.scores[k];return Math.min(100,Math.max(0,s))}
+function updateHud(){
+  const inGame=G&&!G.done&&G.screen!=='start';
+  $('#timer').hidden=!inGame;
+  $('#scorePill').hidden=!inGame;
+  $('#progressBar').hidden=!inGame;
+  if(inGame){
+    $('#scoreNow').textContent=totalScore();
+    $('#timer').textContent=fmtTime(G.remaining);
+    $('#timer').classList.toggle('warn',G.remaining<=300);
+    const done=Object.keys(G.scores).length;
+    $('#progressFill').style.width=(done/6*100)+'%';
+  }
+}
+
+/* ================= Каркас станции ================= */
+function stationShell(idx,inner){
+  const st=STATIONS[idx+1];
+  const hintUsed=G.hintsUsed[idx];
+  return `<div class="card">
+    <div class="eyebrow">Станция ${idx+1} из 6 · ${st.icon} ${st.skill}</div>
+    <h2>${st.name}</h2>
+    <div class="station-meta">
+      <span class="tag">⏱ до ${st.minutes} мин</span>
+      <span class="tag terra">макс. ${st.max} баллов</span>
+    </div>
+    ${inner}
+    <div class="btn-row">
+      <button class="hint-btn" id="hintBtn" ${hintUsed?'disabled':''}>💡 Подсказка (−2 балла)${hintUsed?' · использована':''}</button>
+    </div>
+    <div class="hint-box ${hintUsed?'show':''}" id="hintBox">${st.hint}</div>
+  </div>`;
+}
+function bindHint(idx){
+  $('#hintBtn').addEventListener('click',()=>{
+    if(G.hintsUsed[idx])return;
+    G.hintsUsed[idx]=1;G.penalty+=2;
+    $('#hintBox').classList.add('show');$('#hintBtn').disabled=true;
+    $('#hintBtn').textContent='💡 Подсказка использована (−2)';save();updateHud();
+  });
+}
+function completeStation(idx,score,dataKey,dataVal){
+  G.scores[idx]=Math.min(STATIONS[idx+1].max,Math.max(0,score));
+  if(dataKey)G.data[dataKey]=dataVal;
+  save();updateHud();
+}
+function showInterim(idx,bodyText,btnLabel){
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Станция ${idx+1} пройдена</div>
+    <h2>${STATIONS[idx+1].icon} ${STATIONS[idx+1].name}</h2>
+    <div class="feedback info show" style="display:block">${bodyText}</div>
+    <div class="btn-row"><button class="btn" id="nextBtn">${btnLabel}</button></div>
+  </div>`;
+  $('#nextBtn').addEventListener('click',()=>{
+    if(idx+1<6)renderStation(idx+1);else finishGame(false);
+  });
+}
+function speedBonus(idx,usedSec){
+  const par=STATIONS[idx+1].minutes*60;
+  let b=0;
+  if(usedSec<=par*0.6)b=3;else if(usedSec<=par)b=2;else if(usedSec<=par*1.3)b=1;
+  if(b>0)G.bonus+=b;
+  return b;
+}
+
+/* ================= Стартовый экран ================= */
+function renderStart(){
+  G=null;updateHud();stopTick();
+  $('#timer').hidden=true;$('#scorePill').hidden=true;$('#progressBar').hidden=true;
+  $('#reminder').classList.remove('show');
+  const old=loadSave();
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Финальная практика · КР «Железодефицитная анемия» (2024, ID 669)</div>
+    <h1>Операция <span style="color:var(--terra)">«Железный резерв»</span></h1>
+    <p class="lead">Зачётная смена в педиатрическом отделении. У вас есть <b>30 минут</b> и шесть клинических станций: от возрастных порогов гемоглобина, ферритина и ОЖСС до каскада дефицита железа, доз ферротерапии, тяжёлой анемии с продолжающейся кровопотерей и латентного дефицита у подростка. Наберите <b>70+ баллов</b> — и получите допуск к самостоятельному ведению пациентов с ЖДА.</p>
+    <ul class="rule-list">
+      <li><b>6 станций</b> — гемограмма и объём обследования, диагноз и дифдиагностика с анемией хронических заболеваний, каскад дефицита железа, ферротерапия, дежурство по четырём вызовам и защита плана ведения.</li>
+      <li><b>Максимум 100 баллов.</b> Вердикт «Допуск к ведению подтверждён» — от 70 баллов.</li>
+      <li><b>Подсказка</b> на станции стоит −2 балла, не больше одной на станцию.</li>
+      <li><b>Бонус за скорость</b> — до +3 баллов за быстро пройденную станцию.</li>
+      <li>Таймер <b>не остановить</b>: на 25-й минуте напомним, на 30-й — принудительный финал.</li>
+      <li>Весь контент — по КР «Железодефицитная анемия» (2024, ID 669) и протоколу ведения пациента с ЖДА.</li>
+    </ul>
+    <div class="field" style="margin-top:20px">
+      <label for="pname">Ваши ФИО или позывной (группа)</label>
+      <input type="text" id="pname" maxlength="36" placeholder="например, Иванова_П502" autocomplete="off">
+      <div class="note">Попадёт в локальный лидерборд этого браузера и итоговую строку для преподавателя.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="goBtn">Начать смену</button>
+      ${old&&!old.done?'<button class="btn ghost" id="resumeBtn">Продолжить сохранённую игру</button>':''}
+    </div>
+  </div>`;
+  const go=()=>{
+    const name=($('#pname').value||'').trim()||'Педиатр';
+    clearSave();newGame(name);
+  };
+  $('#goBtn').addEventListener('click',go);
+  $('#pname').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  const rb=$('#resumeBtn');
+  if(rb)rb.addEventListener('click',()=>{
+    G=old;startTick();updateHud();
+    if(G.remaining<=300)$('#reminder').classList.add('show');
+    const done=Object.keys(G.scores).length;
+    if(G.stationIdx<6&&done<6)renderStation(G.stationIdx);else finishGame(false);
+  });
+}
+
+/* ================= Станция 1: Гемограмма ================= */
+function renderS1(){
+  const idx=0;G.stationIdx=idx;save();
+  let qi=0,score=0,answered=false;const t0=Date.now();
+  function draw(){
+    const q=S1_QUESTIONS[qi];
+    const opts=q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'АБВ'[i]}</span><span>${esc(o)}</span></button>`).join('');
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Быстрая проверка базы по КР «Железодефицитная анемия» (2024). Шесть вопросов — после каждого сразу разбор.</p>
+      <div class="station-meta"><span class="tag">Вопрос ${qi+1} из ${S1_QUESTIONS.length}</span><span class="tag terra">2 балла за верный</span></div>
+      <h3 style="margin-top:6px">${esc(q.q)}</h3>
+      <div id="opts">${opts}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row"><button class="btn" id="nextQ" hidden>${qi<S1_QUESTIONS.length-1?'Следующий вопрос':'Завершить станцию'}</button></div>`);
+    bindHint(idx);
+    $('#opts').querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(answered)return;answered=true;
+        const i=+btn.dataset.i,ok=i===q.correct;
+        if(ok)score+=2;
+        $('#opts').querySelectorAll('.opt').forEach(b=>{
+          b.disabled=true;
+          if(+b.dataset.i===q.correct)b.classList.add('correct');
+          else if(b===btn)b.classList.add('wrong');
+        });
+        const fb=$('#fb');fb.className='feedback show '+(ok?'ok':'bad');
+        fb.innerHTML=(ok?'<b>Верно.</b> ':'<b>Мимо.</b> ')+esc(q.fb);
+        $('#nextQ').hidden=false;$('#nextQ').focus();
+      });
+    });
+    $('#nextQ').addEventListener('click',()=>{
+      qi++;answered=false;
+      if(qi<S1_QUESTIONS.length)draw();
+      else{
+        const b=speedBonus(idx,(Date.now()-t0)/1000);
+        completeStation(idx,score);
+        track('quest_station',{station:1,score});
+        showInterim(idx,`Вы набрали <b>${score} из 12</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Возрастные пороги гемоглобина, ферритин с ОЖСС и порядок эндоскопического поиска кровопотери — фундамент диагностики ЖДА.`,'К станции 2 →');
+      }
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 2: Диагноз и дифдиагностика ================= */
+function renderS2(){
+  const idx=1;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let seq=[];
+  let bestTextScore=0;
+  let checked=false;
+  let diffPicked=null;
+  let diffScore=0;
+  let fbText={cls:'',html:''};
+  let fbDiff={cls:'',html:''};
+  const bankShuffled=shuffle(S2_BANK);
+
+  function scoreText(){
+    const goodSeq=seq.filter(id=>S2_ORDER.includes(id));
+    const extraWrong=seq.filter(id=>!S2_ORDER.includes(id)).length;
+    let sc=0;
+    for(let i=0;i<S2_ORDER.length;i++)if(goodSeq[i]===S2_ORDER[i])sc+=3;
+    sc-=extraWrong*2;
+    return Math.max(0,sc);
+  }
+  function draw(){
+    const chips=bankShuffled.map(b=>{
+      const used=seq.includes(b.id);
+      return `<button class="chip ${used?'used':''}" data-id="${b.id}" ${used?'disabled':''}>${esc(b.t)}</button>`;
+    }).join('');
+    const asm=seq.length
+      ?seq.map((id,i)=>{const b=S2_BANK.find(x=>x.id===id);return `<button class="chip" data-rm="${i}"><span class="seq-num">${i+1}</span>${esc(b.t)}</button>`}).join('')
+      :'<div class="empty">Кликайте по блокам ниже — они добавятся сюда по порядку. Клик по строке убирает её.</div>';
+    const diffBtns=S2_DIFF.map(d=>{
+      let cls='';
+      if(diffPicked){
+        if(d.ok)cls='correct';
+        else if(d.id===diffPicked)cls='wrong';
+      }
+      return `<button class="opt ${cls}" data-df="${d.id}" ${diffPicked?'disabled':''}><span class="k">•</span><span>${esc(d.t)}</span></button>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <div class="case-box">
+        <b>Клиническая задача:</b> Мальчик 2 лет 3 месяцев. Бледность, вялость, раздражительность, извращение вкуса (ест мел), заеды в углах рта, ломкие ногти, тусклые волосы. На грудном вскармливании до 6 месяцев, с 6 месяцев получает цельное коровье молоко, красное мясо в рационе редко. Общий анализ крови: Hb 84 г/л, эритроциты 4,7×10¹²/л, MCV 68 фл, MCH 19 пг, MCHC 29 г/дл, ретикулоциты 1,1%, гипохромия и анизоцитоз. Ферритин 8 нг/мл, ОЖСС 86 мкмоль/л, НТЖ 6%, трансферрин повышен.
+      </div>
+      <p class="lead">Соберите корректную формулировку диагноза и обязательные диагностические шаги по КР ЖДА 2024 из банка блоков (ровно 4 верных блока, лишние дистракторы штрафуются −2).</p>
+      <div class="subhead">Собранная формулировка</div>
+      <div class="assemble">${asm}</div>
+      <div class="btn-row">
+        <button class="btn small ghost" id="resetBtn">Сбросить</button>
+        <button class="btn small" id="checkBtn">Проверить диагноз</button>
+      </div>
+      <div class="feedback ${fbText.cls}" id="fb">${fbText.html}</div>
+      <div class="subhead">Банк блоков</div>
+      <div class="bank">${chips}</div>
+      <div id="diffBox" ${checked?'':'hidden'}>
+        <div class="subhead">Дифференциальная диагностика с анемией хронических заболеваний (+3 балла)</div>
+        <p style="font-size:15px;color:var(--ink-2);margin-bottom:8px">Подросток 15 лет с болезнью Крона в активной фазе: Hb 98 г/л, MCV 76 фл, ферритин 96 нг/мл, ОЖСС 40 мкмоль/л, НТЖ 12%, СРБ 38 мг/л, расчётный показатель Delta-He отрицательный. Какой вариант нарушений обмена железа у этого пациента и что следует предпринять?</p>
+        ${diffBtns}
+        <div class="feedback ${fbDiff.cls}" id="fbDiff">${fbDiff.html}</div>
+        <div class="btn-row"><button class="btn" id="finBtn" ${diffPicked?'':'disabled'}>Завершить станцию</button></div>
+      </div>`);
+    bindHint(idx);
+    app.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{seq.push(b.dataset.id);draw()}));
+    app.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{seq.splice(+b.dataset.rm,1);draw()}));
+    $('#resetBtn').addEventListener('click',()=>{seq=[];draw()});
+    $('#checkBtn').addEventListener('click',()=>{
+      if(seq.length<4){toast('Соберите формулировку минимум из 4 блоков');return}
+      const sc=scoreText();
+      if(sc>bestTextScore)bestTextScore=sc;
+      checked=true;
+      fbText={
+        cls:'show '+(sc>=12?'ok':sc>=6?'info':'bad'),
+        html:sc>=12
+          ?`<b>${sc} из 12 баллов за диагноз.</b> Формулировка, степень тяжести и лабораторные критерии соответствуют КР ЖДА 2024. Теперь ответьте на вопрос по дифдиагностике ниже.`
+          :`<b>${sc} из 12 баллов за диагноз</b> (лучший результат: ${bestTextScore}/12). Проверьте степень тяжести по уровню Hb, набор лабораторных критериев и уберите лишние назначения — при пересборке засчитаем лучший результат.`
+      };
+      track('quest_station_part',{station:2,part:'diagnosis',score:sc});
+      draw();
+    });
+    app.querySelectorAll('[data-df]').forEach(b=>b.addEventListener('click',()=>{
+      if(diffPicked)return;
+      const d=S2_DIFF.find(x=>x.id===b.dataset.df);
+      diffPicked=d.id;
+      diffScore=d.ok?3:0;
+      fbDiff={
+        cls:'show '+(d.ok?'ok':'bad'),
+        html:d.ok
+          ?'<b>Верно (+3 балла).</b> Это анемия хронических заболеваний: ферритин в норме или повышен как острофазовый белок, ОЖСС и трансферрин в норме либо снижены, СРБ повышен, Delta-He отрицательный. Тактика определяется лечением основного воспаления, рутинное пероральное железо не показано.'
+          :'<b>Мимо (0 баллов).</b> Повышенный ферритин при активном воспалении не доказывает ни дефицит, ни избыток железа. Отличить АХЗ от ЖДА позволяют ОЖСС и трансферрин (в норме или снижены), повышенный СРБ и отрицательный Delta-He.'
+      };
+      draw();
+    }));
+    const fin=$('#finBtn');
+    if(fin)fin.addEventListener('click',()=>{
+      const curText=seq.length>=4?scoreText():0;
+      const total=Math.max(bestTextScore,curText)+diffScore;
+      const b=speedBonus(idx,(Date.now()-t0)/1000);
+      completeStation(idx,total);
+      track('quest_station',{station:2,score:total});
+      showInterim(idx,`Итог станции: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Разделение ЖДА, латентного дефицита и анемии хронических заболеваний определяет и терапию, и объём онкологического поиска.`,'К станции 3 →');
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 3: Каскад дефицита железа ================= */
+function renderS3(){
+  const idx=2;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let slots=[null,null,null,null,null];
+  let bestScore=0;
+  let checked=false;
+  let fbState={cls:'',html:''};
+  const fragsShuffled=shuffle(S3_FRAGS);
+
+  function score(){
+    let sc=0;
+    for(let i=0;i<5;i++){
+      if(slots[i]===S3_ORDER[i])sc+=3;
+      else if(i<2)sc-=3;
+    }
+    return Math.max(0,sc);
+  }
+  function fullText(){
+    return slots.map(id=>{const f=S3_FRAGS.find(x=>x.id===id);return f?f.t:''}).filter(Boolean).join(' ');
+  }
+  function draw(){
+    const fragBtns=fragsShuffled.map(f=>{
+      const used=slots.includes(f.id);
+      return `<button class="frag ${used?'used':''}" data-f="${f.id}" ${used?'disabled':''}><span class="k">↦</span><span>${esc(f.t)}</span></button>`;
+    }).join('');
+    const slotHtml=slots.map((id,i)=>{
+      const f=id?S3_FRAGS.find(x=>x.id===id):null;
+      return `<div class="slot ${f?'filled':''}" data-slot="${i}">
+        <span class="lbl">${S3_LABELS[i]}</span>
+        <span>${f?esc(f.t):'<span style="color:var(--ink-2);font-size:14px">выберите звено ниже</span>'}</span>
+      </div>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Путь от причины дефицита железа до манифестации анемии по КР ЖДА 2024 разделён на 5 звеньев и перемешан. Восстановите последовательность. Ошибка в первых двух позициях штрафуется вдвое.</p>
+      <div class="scheme">${S3_LABELS.map((l,i)=>`${i?'<i>→</i>':''}<span>${l}</span>`).join('')}</div>
+      <div class="slots">${slotHtml}</div>
+      <div class="btn-row">
+        <button class="btn small ghost" id="resetBtn">Сбросить</button>
+        <button class="btn small" id="checkBtn">Проверить цепочку</button>
+      </div>
+      ${fragBtns}
+      <div class="feedback ${fbState.cls}" id="fb">${fbState.html}</div>
+      <div id="storyBox" ${checked?'':'hidden'}>
+        <div class="subhead">Собранная схема патогенеза ЖДА</div>
+        <p id="storyText" style="font-size:15.5px;line-height:1.7">${checked?esc(fullText()):''}</p>
+        <div class="btn-row"><button class="btn" id="finBtn">Завершить станцию</button></div>
+      </div>`);
+    bindHint(idx);
+    app.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+      const free=slots.indexOf(null);if(free===-1){toast('Все 5 позиций заняты — кликните по слоту, чтобы освободить его');return}
+      slots[free]=b.dataset.f;draw();
+    }));
+    app.querySelectorAll('[data-slot]').forEach(s=>s.addEventListener('click',()=>{
+      const i=+s.dataset.slot;if(slots[i]){slots[i]=null;draw()}
+    }));
+    $('#resetBtn').addEventListener('click',()=>{slots=[null,null,null,null,null];draw()});
+    $('#checkBtn').addEventListener('click',()=>{
+      if(slots.some(x=>!x)){toast('Заполните все пять звеньев патогенеза');return}
+      const sc=score();
+      if(sc>bestScore)bestScore=sc;
+      checked=true;
+      fbState={
+        cls:'show '+(sc>=12?'ok':sc>0?'info':'bad'),
+        html:sc>=12
+          ?`<b>${sc} из 15 баллов.</b> Каскад от истощения депо до клинических синдромов выстроен верно.`
+          :`<b>${sc} из 15 баллов</b> (лучший результат: ${bestScore}/15). Переставьте звенья — при завершении засчитаем ваш лучший балл.`
+      };
+      draw();
+    });
+    const fin=$('#finBtn');
+    if(fin)fin.addEventListener('click',()=>{
+      const curSc=slots.every(Boolean)?score():0;
+      const finalSc=Math.max(bestScore,curSc);
+      const b=speedBonus(idx,(Date.now()-t0)/1000);
+      completeStation(idx,finalSc);
+      track('quest_station',{station:3,score:G.scores[idx]});
+      showInterim(idx,`Итог станции: <b>${G.scores[idx]} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Снижение ферритина наступает задолго до анемии — поэтому латентный дефицит выявляют по запасам железа, а не по гемоглобину.`,'К станции 4 →');
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 4: Ферротерапия ================= */
+function renderS4(){
+  const idx=3;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let chosen=[];
+  let ctrl=null;
+  const stepsShuffled=shuffle(S4_STEPS);
+
+  function draw(){
+    const steps=stepsShuffled.map(s=>`<button class="pick ${chosen.includes(s.id)?'sel':''}" data-s="${s.id}" ${ctrl?'disabled':''}>${esc(s.t)}</button>`).join('');
+    const ctrlBtns=S4_CONTROLS.map(r=>{
+      let cls='';
+      if(ctrl){
+        if(r.ok)cls='correct';
+        else if(r.id===ctrl)cls='wrong';
+      }
+      return `<button class="opt ${cls}" data-r="${r.id}" ${ctrl?'disabled':''}><span class="k">✓</span><span>${esc(r.t)}</span></button>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <div class="case-box">
+        <b>Пациент:</b> Мальчик 2 лет (12 кг) с алиментарной железодефицитной анемией: Hb 86 г/л, MCV 66 фл, MCH 18 пг, ферритин 6 нг/мл. Жалоб со стороны ЖКТ нет, признаков кровотечения и синдрома мальабсорбции не выявлено.
+      </div>
+      <p class="lead">Соберите доказательную тактику ферротерапии по КР ЖДА 2024: выберите <b>ровно 3 верных шага</b> из 8 и <b>1 алгоритм действий при отсутствии эффекта</b>. В банке есть частые клинические ошибки.</p>
+      <div class="subhead">Шаги ферротерапии — выбрано ${chosen.length} из 3</div>
+      <div class="pick-grid">${steps}</div>
+      <div id="rwBox" ${chosen.length===3?'':'hidden'}>
+        <div class="subhead">Действия при отсутствии эффекта (+6 баллов)</div>
+        ${ctrlBtns}
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div id="simBox" class="sim">
+        <b>📊 Клиническое моделирование:</b> <span id="simTxt"></span>
+      </div>
+      <div class="btn-row"><button class="btn" id="finBtn" hidden>Завершить станцию</button></div>`);
+    bindHint(idx);
+    if(!ctrl){
+      app.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+        const id=b.dataset.s;
+        if(chosen.includes(id))chosen=chosen.filter(x=>x!==id);
+        else{
+          if(chosen.length>=3){toast('Выберите ровно 3 шага — снимите лишний кликом');return}
+          chosen.push(id);
+        }
+        draw();
+      }));
+    }
+    if(chosen.length===3&&!ctrl){
+      app.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{
+        ctrl=b.dataset.r;
+        draw();
+      }));
+    }
+    if(ctrl){
+      const okSteps=chosen.filter(id=>S4_STEPS.find(s=>s.id===id).ok).length;
+      const rwOk=S4_CONTROLS.find(r=>r.id===ctrl).ok;
+      const total=okSteps*3+(rwOk?6:0);
+      const pct=Math.round(35+okSteps*17+(rwOk?14:0));
+      const fb=$('#fb');fb.className='feedback show '+(total>=12?'ok':total>=6?'info':'bad');fb.style.display='block';
+      fb.innerHTML=`<b>Схема собрана: ${total} из 15 баллов.</b> Верных шагов: ${okSteps} из 3; действия при отсутствии эффекта — ${rwOk?'доказательные (проверить приверженность, дозу и причину, затем внутривенное железо)':'ошибочные (простое удвоение дозы без поиска причины недопустимо)'}.`;
+      $('#simBox').classList.add('show');
+      $('#simTxt').textContent=`Прирост Hb не менее 10 г/л и гематокрита не менее 3% к 4-й неделе достигается примерно у ${pct}% пациентов при полной приверженности: ретикулоцитарная реакция появляется на 7–10-й день, самочувствие улучшается через 5–6 дней, а клинические проявления уходят через 1–1,5 месяца.`;
+      $('#finBtn').hidden=false;
+      $('#finBtn').addEventListener('click',()=>{
+        const b=speedBonus(idx,(Date.now()-t0)/1000);
+        completeStation(idx,total,'tactics',{steps:chosen,ctrl});
+        track('quest_station',{station:4,score:total});
+        showInterim(idx,`Итог станции: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Пероральное железо (III) в возрастной дозе, отмена цельного молока и контроль к 4-й неделе — основа безопасной ферротерапии у детей.`,'К станции 5 →');
+      });
+    }
+  }
+  draw();
+}
+
+/* ================= Станция 5: Дежурство: четыре вызова ================= */
+function renderS5(){
+  const idx=4;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let round=0,score=0,finished=false,usedSec=0;
+  const log=[];
+  const roundResults=[];
+  const roundTitles=['Тяжёлая ЖДА у ребёнка 1 года 2 мес','Латентный дефицит у подростка','ЖДА у юноши 16 лет: поиск причины','Гемоглобин нормализовался, депо пустое'];
+  const disabledOpts=S5_ROUNDS.map(()=>({}));
+  let loggedRound=-1;
+  let lastFb={cls:'',html:''};
+
+  function ensureRoundLogged(){
+    if(round<S5_ROUNDS.length&&loggedRound!==round){
+      const r=S5_ROUNDS[round];
+      log.push({who:'stu',tag:r.who,text:r.stu});
+      loggedRound=round;
+    }
+  }
+
+  function draw(){
+    if(!finished)ensureRoundLogged();
+    const chatHtml=log.map(m=>`<div class="msg ${m.who}">${m.tag?`<span class="who-tag">${esc(m.tag)}</span>`:''}${esc(m.text)}</div>`).join('');
+
+    if(finished){
+      const finalScore=Math.min(18,score);
+      const passed=finalScore>=11;
+      const summaryRows=roundResults.map((rr,i)=>
+        `<tr><td>Раунд ${i+1}: ${esc(rr.title)}</td><td>${rr.fails?`тупиков: ${rr.fails}`:'без тупиков'}</td><td><b>${rr.score} / ${rr.max}</b></td></tr>`
+      ).join('');
+      app.innerHTML=stationShell(idx,`
+        <p class="lead">Все 4 клинических раунда завершены. Просмотрите итоговую историю решений и разбор баллов перед переходом к финальной станции.</p>
+        <div class="chat">
+          <div class="chat-head">🚑 Клинический чат · Все ${S5_ROUNDS.length} раунда завершены</div>
+          <div class="chat-body" id="chatBody">${chatHtml}</div>
+        </div>
+        <div class="feedback ${lastFb.cls}" id="fb">${lastFb.html}</div>
+        <div class="brief-box">
+          <div class="eyebrow" style="margin-bottom:6px">Конечный результат станции 5</div>
+          <p><b>Набрано:</b> ${finalScore} из 18 баллов (проходной ориентир — 11) · <span style="color:${passed?'var(--ok)':'var(--bad)'};font-weight:800">${passed?'ориентир выполнен':'ниже ориентира'}</span></p>
+          <table class="res" style="margin:10px 0 4px">
+            <tr><th>Клинический раунд</th><th>Тупики</th><th>Баллы</th></tr>
+            ${summaryRows}
+          </table>
+        </div>
+        <div class="btn-row"><button class="btn" id="finS5Btn">Завершить станцию →</button></div>`);
+      bindHint(idx);
+      const cb=$('#chatBody');cb.scrollTop=cb.scrollHeight;
+      $('#finS5Btn').addEventListener('click',()=>{
+        const b=speedBonus(idx,usedSec);
+        completeStation(idx,finalScore);
+        track('quest_station',{station:5,score:finalScore});
+        const verdict=passed?'Проходной порог взят — вы уверенно различаете тяжёлую ЖДА, латентный дефицит и анемию хронических заболеваний и не отменяете железо раньше времени.':'Ниже проходного ориентира (11/18): повторите тактику при Hb менее 70 г/л, критерии латентного дефицита и обязательный поиск кровопотери из ЖКТ.';
+        showInterim(idx,`Итог станции: <b>${finalScore} из 18</b> баллов (ориентир — 11).${b?` Бонус за скорость: <b>+${b}</b>.`:''} ${verdict}`,'К станции 6 →');
+      });
+      return;
+    }
+
+    const r=S5_ROUNDS[round];
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Симуляция дежурства: 4 клинических раунда (тяжёлая анемия с Hb 64 г/л, латентный дефицит при нормальном гемоглобине, поиск причины ЖДА у юноши со снижением массы тела, отмена железа при неполном депо). Опасная ошибка ведёт в тупик и возвращает к выбору.</p>
+      <div class="chat">
+        <div class="chat-head">🚑 Клинический чат · Раунд ${round+1} из ${S5_ROUNDS.length}</div>
+        <div class="chat-body" id="chatBody">${chatHtml}</div>
+      </div>
+      <div id="roundOpts">
+        ${r.opts.map((o,i)=>`<button class="opt" data-o="${i}" ${disabledOpts[round][i]?'disabled style="opacity:.4"':''}><span class="k">${'АБВ'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}
+      </div>
+      <div class="feedback ${lastFb.cls}" id="fb">${lastFb.html}</div>`);
+    bindHint(idx);
+    const cb=$('#chatBody');cb.scrollTop=cb.scrollHeight;
+    app.querySelectorAll('[data-o]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const oi=+btn.dataset.o;
+        const o=r.opts[oi];
+        if(o.fail){
+          disabledOpts[round][oi]=true;
+          log.push({who:'me',text:o.t});
+          log.push({who:'sys',text:o.failMsg});
+          lastFb={cls:'show bad',html:'<b>Опасная ошибка:</b> этот вариант заблокирован — выберите безопасную клиническую тактику.'};
+          draw();return;
+        }
+        const maxR=Math.max(...r.opts.map(x=>x.score));
+        const failCount=Object.keys(disabledOpts[round]).length;
+        log.push({who:'me',text:o.t});
+        score+=o.score;
+        roundResults.push({title:roundTitles[round],score:o.score,max:maxR,fails:failCount});
+        lastFb={
+          cls:'show '+(o.score>=maxR?'ok':'info'),
+          html:o.score>=maxR
+            ?(round+1<S5_ROUNDS.length?'<b>Точная клиническая тактика.</b> Переходим к следующему случаю.':'<b>Точная тактика в финальном раунде.</b> Ниже — конечный результат станции 5.')
+            :(round+1<S5_ROUNDS.length?'<b>Тактика неполная</b> (частичные баллы). Помните возрастные ограничения и протоколы КР 2023–2024.':'<b>Тактика в финальном раунде неполная</b> (частичные баллы). Ниже — конечный результат станции 5.')
+        };
+        round++;
+        if(round>=S5_ROUNDS.length){
+          finished=true;
+          usedSec=(Date.now()-t0)/1000;
+        }
+        draw();
+      });
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 6: Защита плана ведения ================= */
+function renderS6(){
+  const idx=5;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let memoWarned=false;
+  app.innerHTML=stationShell(idx,`
+    <p class="lead">Финальный этап: оформите и защитите план ведения по КР «Железодефицитная анемия» (2024, ID 669). Четыре поля. Памятка семье проверяется автоматически: понятный текст с глаголом действия, не длиннее 25 слов. И терапия (п. 3), и контроль эффективности (п. 4) должны соответствовать выбранному кейсу!</p>
+    <div class="field">
+      <label for="fCase">1. Клинический случай</label>
+      <select id="fCase">${S6_CASES.map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('')}</select>
+      <div class="note">Все три кейса рабочие — выберите схему терапии (п. 3) и план контроля (п. 4) строго под выбранный сценарий.</div>
+    </div>
+    <div class="field">
+      <label for="fMemo">2. Памятка пациенту / родителю (1–2 предложения)</label>
+      <textarea id="fMemo" rows="2" maxlength="320" placeholder="Например: Давайте сироп железа после еды, запивайте его соком, не давайте цельное молоко и приходите на контроль крови через месяц."></textarea>
+      <div class="note" id="memoNote">Слов: <b id="wc">0</b> / 25 · нужен глагол действия</div>
+    </div>
+    <div class="field">
+      <label for="fTx">3. Оптимальный выбор терапии</label>
+      <select id="fTx">${S6_TXS.map(d=>`<option value="${d.id}">${esc(d.t)}</option>`).join('')}</select>
+    </div>
+    <div class="field">
+      <label for="fCtrl">4. Контроль эффективности, профилактика и вакцинация</label>
+      <select id="fCtrl">${S6_CTRL.map(k=>`<option value="${k.id}">${esc(k.t)}</option>`).join('')}</select>
+    </div>
+    <div class="feedback" id="fb"></div>
+    <div class="btn-row"><button class="btn terra" id="pitchBtn">Защитить план ведения</button></div>`);
+  bindHint(idx);
+  const memo=$('#fMemo'),wc=$('#wc');
+  memo.addEventListener('input',()=>{wc.textContent=memo.value.trim().split(/\s+/).filter(Boolean).length});
+  $('#pitchBtn').addEventListener('click',()=>{
+    const text=memo.value.trim();
+    const words=text.split(/\s+/).filter(Boolean).length;
+    const verb=hasVerb(text);
+    const fb=$('#fb');
+    if(!text||words>25||!verb){
+      if(!memoWarned){
+        memoWarned=true;
+        fb.className='feedback show bad';fb.style.display='block';
+        fb.innerHTML=`<b>Памятка не пройдёт проверку</b> (${!text?'пусто':words>25?'больше 25 слов':'нет глагола действия'}). Первая правка бесплатна — поправьте и защищайте снова.`;
+        $('#memoNote').innerHTML='<span class="err">Проверьте: 1–2 предложения, ≤ 25 слов, есть глагол действия.</span>';
+        return;
+      }
+    }
+    const memoOk=Boolean(text&&words<=25&&verb);
+    const cObj=S6_CASES.find(c=>c.id===$('#fCase').value);
+    const tObj=S6_TXS.find(d=>d.id===$('#fTx').value);
+    const kObj=S6_CTRL.find(k=>k.id===$('#fCtrl').value);
+    const needTxObj=S6_TXS.find(d=>d.id===cObj.needTx);
+    const needCtrlObj=S6_CTRL.find(k=>k.id===cObj.needCtrl);
+    const caseScore=3;
+    const memoScore=memoOk?6:0;
+    const txOk=(tObj.id===cObj.needTx);
+    const txScore=txOk?3:0;
+    const ctrlOk=(kObj.id===cObj.needCtrl);
+    const ctrlScore=ctrlOk?3:0;
+    const total=caseScore+memoScore+txScore+ctrlScore;
+    const b=speedBonus(idx,(Date.now()-t0)/1000);
+    completeStation(idx,total,'brief',{caseText:cObj.t,memo:text||'—',tx:tObj.t,ctrl:kObj.t});
+    track('quest_station',{station:6,score:total});
+    showInterim(idx,`План ведения защищён: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''}
+      ${!memoOk?'<br>⚠️ Памятка не прошла автопроверку (нужен глагол действия и объём ≤ 25 слов).':''}
+      ${!txOk?`<br>⚠️ Терапия не соответствует выбранному кейсу: оптимально — <b>${esc(needTxObj.t)}</b>.`:''}
+      ${!ctrlOk?`<br>⚠️ Контроль и профилактика не соответствуют выбранному кейсу: оптимально — <b>${esc(needCtrlObj.t)}</b>.`:''}`,'К финальному экрану →');
+  });
+}
+
+/* ================= Финал ================= */
+function finishGame(byTimer){
+  if(!G||G.done)return;
+  G.done=true;G.screen='final';save();stopTick();
+  $('#reminder').classList.remove('show');
+  const total=totalScore();
+  let verdict,badge,advices=[];
+  if(total>=70){verdict='Допуск к ведению пациентов с ЖДА подтверждён';badge='🏅 Мастер диагностики и ферротерапии'}
+  else if(total>=40){verdict='Условно: доработать слабые разделы';badge=null}
+  else{verdict='Рестарт: повторите КР «Железодефицитная анемия» (2024)';badge=null}
+
+  const tips={
+    1:'повторите возрастные пороги гемоглобина (табл. 5), обязательный объём лабораторного обследования (ферритин, трансферрин, ОЖСС, НТЖ), показатели Ret-He и HYPO-He и обязательное исключение целиакии у детей, а также показания к эндоскопии по возрасту (КР ЖДА 2024, разд. 2.3–2.4)',
+    2:'разберите степени тяжести по уровню Hb, критерии латентного дефицита (E61.1) и таблицу различий ЖДА, АХЗ и перегрузки железом — ферритин, ОЖСС, трансферрин, НТЖ, СРБ, Delta-He (КР ЖДА 2024, разд. 1.5, 2.3)',
+    3:'повторите каскад: причина → истощение депо → латентный дефицит → нарушение синтеза гемоглобина с микроцитозом и гипохромией → клинические синдромы (КР ЖДА 2024, разд. 1.2, 1.6)',
+    4:'пересмотрите дозы перорального железа по возрасту (3 мг/кг до 3 лет, 45–60 мг старше 3 лет, до 120 мг подросткам), длительность 1–3 месяца, восполнение депо 3–6 месяцев и показания к парентеральному железу (КР ЖДА 2024, разд. 3.1.1–3.1.2, Приложение А3)',
+    5:'отработайте тактику при Hb менее 70 г/л, критерии латентного дефицита при нормальном Hb, поиск причины ЖДА у подростка (целиакия, воспалительные заболевания кишечника) и правило не отменять железо при неполном депо (КР ЖДА 2024, разд. 2.3, 3.1.3, 5)',
+    6:'сверьте критерии эффективности ферротерапии (Ret-He на 2–3-й день, ретикулоциты на 7–10-й день, Hb плюс 10 г/л и гематокрит плюс 3% к 4-й неделе), диспансерное наблюдение 1 год и допустимость прививок при нетяжёлой анемии (КР ЖДА 2024, разд. 3.1.4, 5, 7)'
+  };
+  for(let i=1;i<=6;i++){
+    const sc=G.scores[i-1]||0,mx=STATIONS[i].max;
+    if(sc<mx*0.6){
+      advices.push(`<b>${STATIONS[i].icon} ${STATIONS[i].name}</b> (${sc}/${mx}): ${tips[i]}.`);
+    }
+  }
+  const brief=G.data.brief||{caseText:'—',memo:'—',tx:'—',ctrl:'—'};
+  const usedSec=TOTAL_TIME-Math.max(0,G.remaining);
+
+  let lb=[];try{lb=JSON.parse(localStorage.getItem(SAVE_KEY+'_lb')||'[]')}catch(e){}
+  const entry={name:G.name,score:total,time:usedSec,date:new Date().toISOString().slice(0,10)};
+  lb.push(entry);lb.sort((a,b)=>b.score-a.score||a.time-b.time);lb=lb.slice(0,10);
+  try{localStorage.setItem(SAVE_KEY+'_lb',JSON.stringify(lb))}catch(e){}
+  track('quest_finish',{score:total,verdict});
+
+  const rows=[1,2,3,4,5,6].map(i=>
+    `<tr><td>${STATIONS[i].icon} ${STATIONS[i].name}</td><td>${STATIONS[i].skill}</td><td>${G.scores[i-1]||0} / ${STATIONS[i].max}</td></tr>`
+  ).join('');
+
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Финальный экран${byTimer?' · время вышло':''}</div>
+    <h1 style="font-size:clamp(24px,5vw,34px)">${byTimer?'⏱ Время вышло — вердикт по накопленным баллам':'📋 Вердикт зачётной комиссии'}</h1>
+    <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0">
+      <div class="total-big">${total}</div>
+      <div style="color:var(--ink-2);font-weight:700">из 100 баллов · ${fmtTime(usedSec)}</div>
+    </div>
+    <div class="verdict" style="color:${total>=70?'var(--ok)':total>=40?'var(--terra)':'var(--bad)'}">${verdict}</div>
+    ${badge?`<div class="badge">${badge}</div>`:''}
+    <div class="brief-box">
+      <div class="eyebrow" style="margin-bottom:6px">Ваш план ведения</div>
+      <p><b>Кейс:</b> ${esc(brief.caseText)}</p>
+      <p><b>Памятка семье:</b> ${esc(brief.memo)}</p>
+      <p><b>Выбор терапии:</b> ${esc(brief.tx)}</p>
+      <p><b>Контроль и профилактика:</b> ${esc(brief.ctrl)}</p>
+    </div>
+    <table class="res">
+      <tr><th>Станция</th><th>Навык</th><th>Баллы</th></tr>
+      ${rows}
+      <tr><td>⚡ Бонусы и подсказки</td><td>Скорость / подсказки</td><td>+${G.bonus} / −${G.penalty}</td></tr>
+    </table>
+    ${advices.length?`<div class="subhead">Персональные рекомендации</div>${advices.map(a=>`<div class="advice">${a}</div>`).join('')}`:'<div class="feedback ok show" style="display:block"><b>Сильная клиническая подготовка:</b> слабых разделов не выявлено — вы уверенно ориентируетесь в КР «Железодефицитная анемия» (2024) и протоколе ведения пациента с ЖДА.</div>'}
+    <div class="btn-row">
+      <button class="btn" id="copyBtn">📄 Скопировать результат</button>
+      <button class="btn ghost" id="lbBtn">🏆 Лидерборд</button>
+      <button class="btn ghost" id="againBtn">🔁 Играть снова</button>
+    </div>
+  </div>`;
+  updateHud();
+  $('#copyBtn').addEventListener('click',()=>{
+    const weak=advices.length?`слабые разделы: ${advices.length}`:'без слабых разделов';
+    const line=`${G.name} — ${total}/100 — «${verdict}» — ${fmtTime(usedSec)} — ${weak}`;
+    const done=()=>toast('Результат скопирован — передайте строку преподавателю');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(line).then(done).catch(()=>{fallbackCopy(line);done()})}
+    else{fallbackCopy(line);done()}
+  });
+  function fallbackCopy(t){
+    const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(e){}
+    ta.remove();
+  }
+  $('#lbBtn').addEventListener('click',showLeaderboard);
+  $('#againBtn').addEventListener('click',()=>{clearSave();renderStart()});
+}
+
+function showLeaderboard(){
+  let lb=[];try{lb=JSON.parse(localStorage.getItem(SAVE_KEY+'_lb')||'[]')}catch(e){}
+  const cur=G&&G.done?{name:G.name,score:totalScore()}:null;
+  $('#modalBody').innerHTML=`<h2 style="margin-bottom:8px">🏆 Локальный лидерборд</h2>
+    <p style="color:var(--ink-2);font-size:14px;margin-bottom:12px">Топ-10 в этом браузере. Для общей ведомости преподавателя используйте кнопку «Скопировать результат».</p>
+    ${lb.length?lb.map((e,i)=>`<div class="lb-row ${cur&&e.name===cur.name&&e.score===cur.score&&i===lb.findIndex(x=>x.name===cur.name&&x.score===cur.score)?'you':''}">
+      <span>${i+1}. ${esc(e.name)}</span><span><b>${e.score}</b> · ${fmtTime(e.time)}</span></div>`).join('')
+      :'<p>Пока пусто — станьте первым.</p>'}
+    <div class="btn-row"><button class="btn small ghost" id="closeModal">Закрыть</button></div>`;
+  $('#modal').classList.add('open');
+  $('#closeModal').addEventListener('click',()=>$('#modal').classList.remove('open'));
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
+
+/* ================= Маршрутизатор ================= */
+function renderStation(i){
+  G.screen='s'+i;updateHud();
+  [renderS1,renderS2,renderS3,renderS4,renderS5,renderS6][i]();
+}
+renderStart();
+</script>
+</body>
+</html>
